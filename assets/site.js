@@ -962,12 +962,14 @@
     });
   });
   function sayac(el) {
-    // data-on / data-son: sayının önündeki ve arkasındaki metin (ör. "7/" + 24, 5 + "M+ USG"); yoksa "+"
+    // data-on / data-son: sayının önündeki ve arkasındaki metin (ör. "7/" + 24, 7.4 + "M+ USG"); yoksa "+"
+    // data-ondalik: ondalık basamak sayısı (ör. 7.4 için 1); TR sayfada ayraç virgüldür
     var hedef = +el.dataset.say, on = el.dataset.on || '', son = el.dataset.son != null ? el.dataset.son : '+', t0 = null;
+    var basamak = +(el.dataset.ondalik || 0), ayrac = document.documentElement.lang === 'tr' ? ',' : '.';
     function adim(t) {
       if (!t0) t0 = t;
       var p = Math.min((t - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = on + Math.round(hedef * e) + son;
+      el.textContent = on + (hedef * e).toFixed(basamak).replace('.', ayrac) + son;
       if (p < 1) requestAnimationFrame(adim);
     }
     requestAnimationFrame(adim);
