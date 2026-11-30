@@ -11,7 +11,7 @@
     en: {
       teklif: 'Request a Quote', slogan: 'Fuel and flight, planned together.', kapat: 'Close', tur: 'Request type',
       yakit: 'Aviation Fuel', charter: 'Charter',
-      meydan: 'Airport', meydanOrnek: 'e.g. Antalya', ucak: 'Aircraft', ucakOrnek: 'e.g. G650',
+      meydan: 'Airport', meydanOrnek: 'City, ICAO or IATA', ucak: 'Aircraft', ucakOrnek: 'e.g. G650',
       tarih: 'Date', bugun: 'Today', yarin: 'Tomorrow', rota: 'Route', rotaOrnek: 'e.g. Istanbul – Nice',
       yolcu: 'Passengers', azYolcu: 'Fewer passengers', cokYolcu: 'More passengers',
       iletisim: 'Email or WhatsApp', iletisimOrnek: 'Where we reply', gonder: 'Send Request',
@@ -34,12 +34,14 @@
       yasalGuncel: 'Last updated', tarihSec: 'Select a date',
       ucusTuru: 'Flight type', tipPrivate: 'Private', tipGroup: 'Group', tipCargo: 'Cargo', kargoOrnek: 'e.g. 2 tonnes, 3 pallets',
       sinif: 'Aircraft category', sinifKaldir: 'Remove aircraft category', sablonKopyalandi: 'Request template copied.',
-      meydanEklendi: 'Airport added to your fuel request: '
+      meydanEklendi: 'Airport added to your fuel request: ',
+      formMesaj: 'Message from cwavia.com', hazirMesaj: 'Your message is ready. Send it to the team:', gittiMesaj: 'Thank you. Your message has been sent to the team. We will get back to you using the contact details you gave.', ekipAd: 'Team',
+      alanBos: 'Please fill in this field.', secimBos: 'Please select an option.', alanGecersiz: 'Please check this field.'
     },
     tr: {
       teklif: 'Teklif İste', slogan: 'Yakıt ve uçuş, birlikte planlanır.', kapat: 'Kapat', tur: 'Talep türü',
       yakit: 'Uçak Yakıtı', charter: 'Charter',
-      meydan: 'Meydan', meydanOrnek: 'ör. Antalya', ucak: 'Uçak', ucakOrnek: 'ör. G650',
+      meydan: 'Meydan', meydanOrnek: 'Şehir, ICAO ya da IATA', ucak: 'Uçak', ucakOrnek: 'ör. G650',
       tarih: 'Tarih', bugun: 'Bugün', yarin: 'Yarın', rota: 'Rota', rotaOrnek: 'ör. İstanbul – Nice',
       yolcu: 'Yolcu', azYolcu: 'Yolcu sayısını azalt', cokYolcu: 'Yolcu sayısını artır',
       iletisim: 'E-posta / WhatsApp', iletisimOrnek: 'Yanıt adresi', gonder: 'Talebi Gönder',
@@ -62,7 +64,9 @@
       yasalGuncel: 'Son güncelleme', tarihSec: 'Tarih seçin',
       ucusTuru: 'Uçuş türü', tipPrivate: 'Özel', tipGroup: 'Grup', tipCargo: 'Kargo', kargoOrnek: 'ör. 2 ton, 3 palet',
       sinif: 'Uçak sınıfı', sinifKaldir: 'Uçak sınıfını kaldır', sablonKopyalandi: 'Talep şablonu kopyalandı.',
-      meydanEklendi: 'Meydan yakıt talebinize eklendi: '
+      meydanEklendi: 'Meydan yakıt talebinize eklendi: ',
+      formMesaj: 'cwavia.com üzerinden mesaj', hazirMesaj: 'Mesajınız hazır. Ekibe gönderin:', gittiMesaj: 'Teşekkürler. Mesajınız ekibe iletildi. Verdiğiniz iletişim bilgileri üzerinden size dönüş yapacağız.', ekipAd: 'Ekip',
+      alanBos: 'Lütfen bu alanı doldurun.', secimBos: 'Lütfen bir seçenek seçin.', alanGecersiz: 'Lütfen bu alanı kontrol edin.'
     }
   }[dil];
   // Ekipler: form gönderimi ve iletişim
@@ -393,6 +397,7 @@
 
   // Meydan seçimi (küredeki ICAO kodu ya da bölge rozetleri): yakıt formundaki meydan alanını doldurur.
   // Sayfada yakıt formu varsa forma gider (mobilde panel açılır); yoksa yakıt sayfasındaki forma taşır.
+  // Alana ICAO ve IATA birlikte yazılır (ör. "LTBA / ISL"): firmaların bir kısmı yalnız ICAO, bir kısmı yalnız IATA kullanır.
   function meydanSec(kod) {
     var alanlar = document.querySelectorAll('input[name="airport"]');
     [].forEach.call(alanlar, function (i) { i.value = kod; i.dispatchEvent(new Event('input', { bubbles: true })); });
@@ -404,17 +409,19 @@
     setTimeout(function () { alan.focus({ preventScroll: true }); }, azHareket ? 0 : 500);
     toast(M.meydanEklendi + kod);
   }
+  function meydanKodu(el) { return el.dataset.icao + (el.dataset.iata ? ' / ' + el.dataset.iata : ''); }
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-icao]');
-    if (el) meydanSec(el.dataset.icao);
+    if (el) meydanSec(meydanKodu(el));
   });
   document.addEventListener('keydown', function (e) {
     if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches || !e.target.matches('.icao[data-icao]')) return;
-    e.preventDefault(); meydanSec(e.target.dataset.icao);
+    e.preventDefault(); meydanSec(meydanKodu(e.target));
   });
-  // Başka sayfadan meydanla gelindiyse (fuel.html?airport=LTAI#teklif) alan dolu açılır
-  var gelenMeydan = /[?&]airport=([A-Za-z]{4})(?:&|$)/.exec(location.search);
-  if (gelenMeydan) [].forEach.call(document.querySelectorAll('input[name="airport"]'), function (i) { i.value = gelenMeydan[1].toUpperCase(); i.dispatchEvent(new Event('input', { bubbles: true })); });
+  // Başka sayfadan meydanla gelindiyse (fuel.html?airport=LTAI%20%2F%20AYT#teklif) alan dolu açılır
+  var gelenMeydan = /[?&]airport=([^&#]+)/.exec(location.search), gelenKod = '';
+  try { gelenKod = gelenMeydan ? decodeURIComponent(gelenMeydan[1].replace(/\+/g, ' ')) : ''; } catch (x) {}
+  if (/^[A-Za-z]{4}(?: \/ [A-Za-z]{3})?$/.test(gelenKod)) [].forEach.call(document.querySelectorAll('input[name="airport"]'), function (i) { i.value = gelenKod.toUpperCase(); i.dispatchEvent(new Event('input', { bubbles: true })); });
 
   // Bildirim (toast): köşede belirir, kendiliğinden söner; ekran okuyucuya da okunur
   var toastAlan = document.createElement('div');
@@ -431,11 +438,21 @@
     setTimeout(function () { t.classList.remove('acik'); setTimeout(function () { t.remove(); }, 450); }, 3600);
   }
 
+  // Form uyarıları sayfanın dilinde: tarayıcı kendi dilinde uyarı gösterir (TR tarayıcıda EN sayfada da Türkçe); bu yüzden metni sayfa verir
+  document.addEventListener('invalid', function (e) {
+    var el = e.target, v = el.validity;
+    if (!el.setCustomValidity || !v) return;
+    el.setCustomValidity('');
+    if (v.valueMissing) el.setCustomValidity(el.type === 'radio' || el.tagName === 'SELECT' ? M.secimBos : M.alanBos);
+    else if (!v.valid) el.setCustomValidity(M.alanGecersiz);
+  }, true);
+  ['input', 'change'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.target.setCustomValidity) e.target.setCustomValidity(''); }, true); });
+
   // Form gönderimi. AYAR.formAdresi doluysa talep sunucuya gider ve ilgili ekibin e-postasına düşer.
   // Adres boşsa ya da gönderim başarısızsa dört bilgi, ilgili ekibe e-posta / WhatsApp mesajı olarak hazırlanır.
   var formAcilis = Date.now();
   // Bot tuzağı: görünmeyen alan; insan doldurmaz, sunucu dolu gelen talebi sessizce atar
-  document.querySelectorAll('form.hizli, .sheet__form').forEach(function (f) {
+  document.querySelectorAll('form.hizli, .sheet__form, form.mesaj-form').forEach(function (f) {
     var tuzak = document.createElement('div');
     tuzak.className = 'tuzak';
     tuzak.setAttribute('aria-hidden', 'true');
@@ -451,8 +468,8 @@
     }
     return kutu;
   }
-  function secenekleriGoster(f, tur, metin, baslik, bildirim) {
-    var ekip = EKIP[tur], konu = tur === 'charter' ? M.formCharter : M.formYakit;
+  function secenekleriGoster(f, tur, metin, baslik, bildirim, ekipTur) {
+    var ekip = EKIP[ekipTur || tur], konu = tur === 'mesaj' ? M.formMesaj : tur === 'charter' ? M.formCharter : M.formYakit;
     var kutu = sonucKutusu(f);
     kutu.innerHTML = '<p>' + baslik + '</p>' +
       '<div class="gonder-secim__butonlar">' +
@@ -466,20 +483,23 @@
   }
   document.addEventListener('submit', function (e) {
     var f = e.target;
-    if (!f.matches('form.hizli, .sheet__form')) return;
+    if (!f.matches('form.hizli, .sheet__form, form.mesaj-form')) return;
     e.preventDefault();
     if (f.classList.contains('gonderiliyor')) return;
     var tur = f.dataset.form || (f.id === 'form-charter' ? 'charter' : 'yakit');
-    var konu = tur === 'charter' ? M.formCharter : M.formYakit;
-    var alanlar = [].filter.call(f.querySelectorAll('input[name]'), function (i) { return i.name !== 'web' && (i.type !== 'hidden' || i.value); });
+    // Mesaj formu (Contact): alıcı, seçilen ekip (yakıt ya da charter)
+    var ekipSecim = f.querySelector('input[name="ekip"]:checked'), ekipTur = ekipSecim ? ekipSecim.value : tur;
+    var konu = tur === 'mesaj' ? M.formMesaj : tur === 'charter' ? M.formCharter : M.formYakit;
+    var alanlar = [].filter.call(f.querySelectorAll('input[name], textarea[name]'), function (i) { return i.name !== 'web' && (i.type !== 'hidden' || i.value) && (i.type !== 'radio' || i.checked); });
     var satirlar = alanlar.map(function (i) {
+      if (i.type === 'radio') return M.ekipAd + ': ' + i.parentNode.textContent.trim();
       var etiket = i.id && f.querySelector('label[for="' + i.id + '"]');
       return (etiket ? etiket.textContent.trim() : i.dataset.etiketAd || i.name) + ': ' + (i.dataset.goster || i.value.trim());
     });
     var metin = konu + '\n\n' + satirlar.join('\n');
-    var hazir = tur === 'charter' ? M.hazirCharter : M.hazirYakit;
+    var hazir = tur === 'mesaj' ? M.hazirMesaj : tur === 'charter' ? M.hazirCharter : M.hazirYakit;
     if (!AYAR.formAdresi || !window.fetch || !window.URLSearchParams) {
-      secenekleriGoster(f, tur, metin, hazir, M.toastHazir);
+      secenekleriGoster(f, tur, metin, hazir, M.toastHazir, ekipTur);
       olcum('talep_hazirlandi', { talep_turu: tur });
       return;
     }
@@ -510,7 +530,7 @@
         bitir();
         f.reset();
         var kutu = sonucKutusu(f);
-        kutu.innerHTML = '<p class="gonder-secim__tamam" tabindex="-1">' + (tur === 'charter' ? M.gittiCharter : M.gittiYakit) + '</p>';
+        kutu.innerHTML = '<p class="gonder-secim__tamam" tabindex="-1">' + (tur === 'mesaj' ? M.gittiMesaj : tur === 'charter' ? M.gittiCharter : M.gittiYakit) + '</p>';
         toast(M.toastGitti);
         kutu.firstChild.focus({ preventScroll: true });
         kutu.scrollIntoView({ block: 'nearest', behavior: azHareket ? 'auto' : 'smooth' });
@@ -518,7 +538,7 @@
       })
       .catch(function () {
         bitir();
-        secenekleriGoster(f, tur, metin, tur === 'charter' ? M.hazirCharter : M.hazirYakit, M.toastHazir);
+        secenekleriGoster(f, tur, metin, hazir, M.toastHazir, ekipTur);
         olcum('talep_gonderilemedi', { talep_turu: tur });
       });
   });
@@ -862,7 +882,8 @@
     var panel = document.getElementById('bolge-panel');
     var ic = kure.querySelector('.kure__ic');
     // Bölge odağı: [x, y, yakınlaşma]. Türkiye'de meydanlar birbirine yakın olduğu için yakınlaşma daha büyük.
-    var odak = { tr: [486, 498, 2.35], eu: [355, 425, 1.68], me: [605, 598, 1.72], ca: [660, 435, 1.62], af: [405, 680, 1.42] };
+    // v9: meydan listesi büyüdü; odaklar meydanlar.tsv'deki noktaların kutusuna göre (meydan-uret.pl ODAK=1)
+    var odak = { tr: [490, 506, 3.1], eu: [345, 430, 2.05], me: [587, 579, 2.25], ca: [661, 423, 2.3], af: [371, 643, 1.5] };
     function bolgeSec(b) {
       // Yakınlaşma CSS değişkenleriyle: çizgi, düğüm ve etiketler aynı değişkenle dengelenir (kabalaşmaz)
       ['--z', '--tx', '--ty'].forEach(function (ad, i) {
@@ -962,8 +983,8 @@
     });
   });
   function sayac(el) {
-    // data-on / data-son: sayının önündeki ve arkasındaki metin (ör. "7/" + 24, 7.4 + "M+ USG"); yoksa "+"
-    // data-ondalik: ondalık basamak sayısı (ör. 7.4 için 1); TR sayfada ayraç virgüldür
+    // data-on / data-son: sayının önündeki ve arkasındaki metin (ör. "7/" + 24); yoksa "+"
+    // data-ondalik: ondalık basamak sayısı (ör. 2,5 için 1); TR sayfada ayraç virgüldür
     var hedef = +el.dataset.say, on = el.dataset.on || '', son = el.dataset.son != null ? el.dataset.son : '+', t0 = null;
     var basamak = +(el.dataset.ondalik || 0), ayrac = document.documentElement.lang === 'tr' ? ',' : '.';
     function adim(t) {
