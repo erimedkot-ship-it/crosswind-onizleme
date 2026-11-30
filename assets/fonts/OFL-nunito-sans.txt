@@ -1,0 +1,3 @@
+Nunito Sans (italic, variable) — Copyright 2016 The Nunito Sans Project Authors (https://github.com/Fonts-by-Sully/NunitoSans).
+Licensed under the SIL Open Font License, Version 1.1 (same licence text as OFL.txt in this folder).
+Source: Google Fonts. Used for selected headings as the web counterpart of the logo-style heading font.
