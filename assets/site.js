@@ -26,6 +26,7 @@
       kopyalandi: 'Copied: ', kopyalanamadi: 'Could not copy. Please select the text instead.',
       cerezMetin: 'We use essential storage to run this site and, only with your consent, Google Analytics cookies to understand how it is used.',
       cerezKabul: 'Accept', cerezReddet: 'Reject', cerezLink: 'Privacy Policy', cerezBolge: 'Cookie preferences', cerezKaydedildi: 'Cookie preference saved.',
+      cerezBilgi: 'This site uses only the essential storage it needs to work. No analytics or advertising cookies are used.', cerezTamam: 'OK',
       gonderiliyor: 'Sending…', toastGitti: 'Request sent.',
       gittiYakit: 'Thank you. Your request has been sent to our fuel team. We will get back to you using the contact details you gave.',
       gittiCharter: 'Thank you. Your request has been sent to our charter team. We will get back to you using the contact details you gave.',
@@ -56,6 +57,7 @@
       kopyalandi: 'Kopyalandı: ', kopyalanamadi: 'Kopyalanamadı; lütfen metni seçip kopyalayın.',
       cerezMetin: 'Sitenin çalışması için zorunlu depolama kullanırız. Google Analytics çerezleri ise yalnızca onay verirseniz, sitenin nasıl kullanıldığını anlamak için yüklenir.',
       cerezKabul: 'Kabul Et', cerezReddet: 'Reddet', cerezLink: 'Gizlilik Politikası', cerezBolge: 'Çerez tercihleri', cerezKaydedildi: 'Çerez tercihiniz kaydedildi.',
+      cerezBilgi: 'Bu site yalnızca çalışması için gerekli depolamayı kullanır. Analiz ya da reklam çerezi kullanılmaz.', cerezTamam: 'Tamam',
       gonderiliyor: 'Gönderiliyor…', toastGitti: 'Talebiniz gönderildi.',
       gittiYakit: 'Teşekkürler. Talebiniz yakıt ekibimize iletildi. Verdiğiniz iletişim bilgisi üzerinden size dönüş yapacağız.',
       gittiCharter: 'Teşekkürler. Talebiniz charter ekibimize iletildi. Verdiğiniz iletişim bilgisi üzerinden size dönüş yapacağız.',
@@ -682,11 +684,18 @@
   cerezBar.setAttribute('role', 'region');
   cerezBar.setAttribute('aria-label', M.cerezBolge);
   cerezBar.hidden = true;
-  cerezBar.innerHTML =
+  // GA4 kimliği yoksa onay bandı yerine bilgi bandı (v11, Eren isteği): tek "Tamam" düğmesi, ayrı anahtarda saklanır
+  // (GA4 sonradan girilirse bu kayıt onay bandını bastırmaz).
+  var CEREZ_BILGI = 'cw-cerez-bilgi';
+  cerezBar.innerHTML = AYAR.ga4 ?
     '<p>' + M.cerezMetin + ' <a href="legal.html#gizlilik" data-yasal="gizlilik">' + M.cerezLink + '</a></p>' +
     '<div class="cerez__butonlar">' +
       '<button type="button" class="cerez__btn" data-cerez="hepsi">' + M.cerezKabul + '</button>' +
       '<button type="button" class="cerez__btn" data-cerez="zorunlu">' + M.cerezReddet + '</button>' +
+    '</div>' :
+    '<p>' + M.cerezBilgi + ' <a href="legal.html#gizlilik" data-yasal="gizlilik">' + M.cerezLink + '</a></p>' +
+    '<div class="cerez__butonlar">' +
+      '<button type="button" class="cerez__btn" data-cerez-bilgi>' + M.cerezTamam + '</button>' +
     '</div>';
   govde.appendChild(cerezBar);
   function cerezGoster() {
@@ -703,12 +712,22 @@
     if (!sessiz) toast(M.cerezKaydedildi);
     window.dispatchEvent(new CustomEvent('cw:cerez', { detail: { secim: secim } }));
   }
-  cerezBar.addEventListener('click', function (e) { var b = e.target.closest('[data-cerez]'); if (b) cerezKaydet(b.dataset.cerez); });
+  cerezBar.addEventListener('click', function (e) {
+    if (e.target.closest('[data-cerez-bilgi]')) { bilgiKapat(); return; }
+    var b = e.target.closest('[data-cerez]'); if (b) cerezKaydet(b.dataset.cerez);
+  });
+  function bilgiKapat() {
+    try { localStorage.setItem(CEREZ_BILGI, new Date().toISOString()); } catch (x) {}
+    cerezBar.classList.remove('acik');
+    govde.classList.remove('cerez-acik');
+    setTimeout(function () { cerezBar.hidden = true; }, azHareket ? 0 : 400);
+  }
+  function bilgiGoruldu() { try { return !!localStorage.getItem(CEREZ_BILGI); } catch (x) { return false; } }
   // Esc: bar odaktayken "Reddet" sayılır (onay verilmemiş)
-  cerezBar.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); cerezKaydet('zorunlu'); } });
+  cerezBar.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); if (AYAR.ga4) cerezKaydet('zorunlu'); else bilgiKapat(); } });
   document.addEventListener('click', function (e) { if (e.target.closest('[data-cerez-ac]')) { e.preventDefault(); cerezGoster(); cerezBar.querySelector('button').focus({ preventScroll: true }); } });
-  // Analiz kimliği girilmemişse analiz çerezi yoktur: bant çıkmaz, alt bilgideki tercih bağlantısı gizlenir
-  if (!AYAR.ga4) [].forEach.call(document.querySelectorAll('[data-cerez-ac]'), function (a) { a.hidden = true; });
+  // Analiz kimliği girilmemişse analiz çerezi yoktur: bilgi bandı bir kez gösterilir (alt bilgideki bağlantı yeniden açar)
+  if (!AYAR.ga4) { if (!bilgiGoruldu()) setTimeout(cerezGoster, 900); }
   else if (!cerezOku()) setTimeout(cerezGoster, 900);
   else analizYukle();
 
