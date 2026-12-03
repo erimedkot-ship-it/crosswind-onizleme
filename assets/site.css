@@ -1652,3 +1652,7 @@
   .zemin--acik img { object-position: 50% 0; opacity: 1;
     -webkit-mask: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%); mask: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%); }
   @media (max-width: 760px) { .zemin--acik img { opacity: .9; } }
+
+  /* v11 (3 Aralık 2026): Mobil menü kaydırılmış sayfada açılmıyordu. .dolu barın backdrop-filter'ı
+     sabit konumlu menü paneline kapsayıcı blok oluyor, panel bar yüksekliğine sıkışıyordu. Menü açıkken bulanıklık kapanır. */
+  header.bar.menu-acik { -webkit-backdrop-filter: none; backdrop-filter: none; }
