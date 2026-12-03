@@ -947,7 +947,9 @@
     footer .ust > div:nth-child(2), footer .ust > div:nth-child(3) { display: none; }
     /* Hafif görseller */
     .sayfa-hero__bg[style*="kabin.jpg"] { background-image: url(kabin-sm.jpg) !important; background-image: image-set(url(kabin-sm.webp) type('image/webp'), url(kabin-sm.jpg) type('image/jpeg')) !important; }
-    .sayfa-hero__bg[style*="ucus.jpg"] { background-image: url(ucus-sm.jpg) !important; background-image: image-set(url(ucus-sm.webp) type('image/webp'), url(ucus-sm.jpg) type('image/jpeg')) !important; }
+    .sayfa-hero__bg[style*="ucus.jpg"] { background-image: url(ucus-dikey.jpg) !important; background-position: 50% 40%; }
+    /* v11: Contact hero mobilde jete ortalanır (jet görselin sağ üçte birinde) */
+    .sayfa-hero__bg[style*="operasyon.jpg"] { background-position: 75% 50%; }
     .foto-bant__bg[style*="pist.jpg"] { background-image: url(pist-sm.jpg) !important; background-image: image-set(url(pist-sm.webp) type('image/webp'), url(pist-sm.jpg) type('image/jpeg')) !important; }
     .iletisim-bolum__bg { background-image: url(operasyon-sm.jpg); background-image: image-set(url(operasyon-sm.webp) type('image/webp'), url(operasyon-sm.jpg) type('image/jpeg')); }
   }
