@@ -971,7 +971,7 @@
   }
 
   // Mobil kaydırmalı kart dizileri: altta konum noktaları
-  [].forEach.call(document.querySelectorAll('.paneller, .akis, .bolgeler-izgara, .ilkeler, .siniflar, .bolge-kartlar'), function (dizi) {
+  [].forEach.call(document.querySelectorAll('.paneller, .akis, .bolgeler-izgara, .ilkeler, .siniflar, .bolge-kartlar, .kitle'), function (dizi) {
     var kartlar = [].filter.call(dizi.children, function (c) { return !c.matches('.akis__cizgi, .not'); });
     if (kartlar.length < 2) return;
     var noktalar = document.createElement('div');
@@ -1042,6 +1042,20 @@
   // Paralaks arka planlar ve planlama çizgisi (mobilde paralaks yok)
   var paralaks = [].slice.call(document.querySelectorAll('[data-paralaks]'));
   var akis = document.getElementById('akis'), dolgu = document.getElementById('akis-dolgu');
+  var birlesik = document.querySelector('.birlesik-zemin'), sahne = false, sahneBg, sahne1, sahne2;
+  if (birlesik) {
+    sahneBg = birlesik.querySelector('.birlesik-zemin__bg');
+    sahne1 = birlesik.querySelector('#planlama');
+    sahne2 = birlesik.querySelector('.foto-bant');
+    var sahneMq = window.matchMedia('(min-width: 761px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
+    var sahneAyarla = function () {
+      sahne = sahneMq.matches;
+      birlesik.classList.toggle('birlesik--sahne', sahne);
+      if (!sahne) [sahneBg, sahne1, sahne2].forEach(function (el) { el.style.cssText = ''; });
+    };
+    sahneAyarla();
+    if (sahneMq.addEventListener) sahneMq.addEventListener('change', function () { sahneAyarla(); kare(); });
+  }
   var bekliyor = false;
   function kare() {
     bekliyor = false;
@@ -1060,10 +1074,27 @@
       var orta = r.top + r.height / 2 - vh / 2;
       el.style.transform = 'translate3d(0,' + (orta * -parseFloat(el.dataset.paralaks)).toFixed(1) + 'px,0)';
     });
+    if (sahne) { sahneKare(vh); return; }
     if (ar) {
       var p = Math.min(Math.max((vh * 0.85 - ar.top) / (vh * 0.6), 0), 1);
       dolgu.style.transform = 'scaleX(' + p.toFixed(3) + ')';
     }
+  }
+  // v12: Ana sayfa birleşik zemin sahnesi (masaüstü). Zemin sabit kalır ve gökyüzünden piste doğru iner;
+  // "How a Request Works" kaydırdıkça yukarı süzülüp kaybolur, ardından "The Right Team" aşağıdan gelir.
+  function sahneKare(vh) {
+    var r = birlesik.getBoundingClientRect();
+    var p = Math.min(Math.max(-r.top / Math.max(r.height - vh, 1), 0), 1);
+    var ar = function (a, b) { var t = Math.min(Math.max((p - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
+    var c1 = ar(.28, .44), c2 = ar(.48, .66);
+    sahneBg.style.backgroundPosition = '50% ' + (8 + ar(.05, .95) * 84).toFixed(1) + '%';
+    sahne1.style.opacity = (1 - c1).toFixed(3);
+    sahne1.style.transform = 'translate3d(0,' + (-c1 * 60).toFixed(1) + 'px,0)';
+    sahne1.style.visibility = c1 >= 1 ? 'hidden' : '';
+    sahne2.style.opacity = c2.toFixed(3);
+    sahne2.style.transform = 'translate3d(0,' + ((1 - c2) * 60).toFixed(1) + 'px,0)';
+    sahne2.style.visibility = c2 <= 0 ? 'hidden' : '';
+    if (dolgu) dolgu.style.transform = 'scaleX(' + ar(.02, .3).toFixed(3) + ')';
   }
   window.addEventListener('scroll', function () { if (!bekliyor) { bekliyor = true; requestAnimationFrame(kare); } }, { passive: true });
   window.addEventListener('resize', kare);
