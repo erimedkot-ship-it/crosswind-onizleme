@@ -9,7 +9,7 @@
   var dil = /^tr/i.test(document.documentElement.lang || '') ? 'tr' : 'en';
   var M = {
     en: {
-      teklif: 'Request a Quote', slogan: 'Fuel and flight, planned together.', kapat: 'Close', tur: 'Request type',
+      teklif: 'Request a Quote', slogan: 'Fuel and flight, planned together.', kapat: 'Close', tur: 'Request Type',
       yakit: 'Aviation Fuel', charter: 'Charter',
       meydan: 'Airport', meydanOrnek: 'City, ICAO or IATA', ucak: 'Aircraft', ucakOrnek: 'e.g. G650',
       tarih: 'Date', bugun: 'Today', yarin: 'Tomorrow', rota: 'Route', rotaOrnek: 'e.g. Istanbul – Nice',
@@ -39,9 +39,9 @@
       alanBos: 'Please fill in this field.', secimBos: 'Please select an option.', alanGecersiz: 'Please check this field.'
     },
     tr: {
-      teklif: 'Teklif İste', slogan: 'Yakıt ve uçuş, birlikte planlanır.', kapat: 'Kapat', tur: 'Talep türü',
+      teklif: 'Teklif Talep Et', slogan: 'Yakıt ve uçuş, birlikte planlanır.', kapat: 'Kapat', tur: 'Talep Türü',
       yakit: 'Uçak Yakıtı', charter: 'Charter',
-      meydan: 'Meydan', meydanOrnek: 'Şehir, ICAO ya da IATA', ucak: 'Uçak', ucakOrnek: 'ör. G650',
+      meydan: 'Havalimanı', meydanOrnek: 'Şehir, ICAO ya da IATA', ucak: 'Uçak', ucakOrnek: 'ör. G650',
       tarih: 'Tarih', bugun: 'Bugün', yarin: 'Yarın', rota: 'Rota', rotaOrnek: 'ör. İstanbul – Nice',
       yolcu: 'Yolcu', azYolcu: 'Yolcu sayısını azalt', cokYolcu: 'Yolcu sayısını artır',
       iletisim: 'E-posta / WhatsApp', iletisimOrnek: 'Yanıt adresi', gonder: 'Talebi Gönder',
@@ -49,7 +49,7 @@
       secim: 'Gereken bilgileri görmek için talep türünü seçin.',
       tercih: 'Aramak ya da yazmak mı istersiniz?', iletisimLink: 'İletişim',
       yolcuTek: ' yolcu', yolcuCok: ' yolcu', tarihDil: 'tr-TR',
-      kaydir: 'Bölgeler arasında kaydırın, küre de onları izler. Uygunluk meydana ve tarihe göre değişir.',
+      kaydir: 'Bölgeler arasında kaydırın. Uygunluk meydana ve tarihe göre değişir.',
       formYakit: 'Yakıt teklif talebi', formCharter: 'Charter teklif talebi',
       hazirYakit: 'Talebiniz hazır. Yakıt ekibimize gönderin:', hazirCharter: 'Talebiniz hazır. Charter ekibimize gönderin:',
       epostaIle: 'E-postayla Gönder', waIle: 'WhatsApp ile Gönder', toastHazir: 'Talebiniz hazırlandı. Gönderim yolunu seçin.',
@@ -866,10 +866,10 @@
     [].forEach.call(kure.querySelectorAll('.rota'), function (r, i) {
       r.style.transitionDelay = (i * 0.05).toFixed(2) + 's';
       // Akan ışıklar SVG'yi her karede yeniden çizer: masaüstünde yarısı, mobilde üçte biri
-      if (!akanlar || r.classList.contains('rota--ic') || i % (mobil() ? 3 : 2)) return;
+      if (!akanlar || r.classList.contains('rota--ic') || i % (mobil() ? 6 : 4)) return;
       var a = r.cloneNode();
       a.setAttribute('class', 'akan');
-      a.style.setProperty('--sure', (4.5 + (i % 5) * 0.9).toFixed(1) + 's');
+      a.style.setProperty('--sure', (6.2 + (i % 5) * 1.1).toFixed(1) + 's');
       a.style.setProperty('--gecikme', (2.2 + (i * 0.37) % 4).toFixed(2) + 's');
       akanlar.appendChild(a);
     });
