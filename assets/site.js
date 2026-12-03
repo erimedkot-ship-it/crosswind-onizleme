@@ -691,11 +691,12 @@
     '<p>' + M.cerezMetin + ' <a href="legal.html#gizlilik" data-yasal="gizlilik">' + M.cerezLink + '</a></p>' +
     '<div class="cerez__butonlar">' +
       '<button type="button" class="cerez__btn" data-cerez="hepsi">' + M.cerezKabul + '</button>' +
-      '<button type="button" class="cerez__btn" data-cerez="zorunlu">' + M.cerezReddet + '</button>' +
+      '<button type="button" class="cerez__btn cerez__btn--ikincil" data-cerez="zorunlu">' + M.cerezReddet + '</button>' +
     '</div>' :
     '<p>' + M.cerezBilgi + ' <a href="legal.html#gizlilik" data-yasal="gizlilik">' + M.cerezLink + '</a></p>' +
     '<div class="cerez__butonlar">' +
-      '<button type="button" class="cerez__btn" data-cerez-bilgi>' + M.cerezTamam + '</button>' +
+      '<button type="button" class="cerez__btn" data-cerez-bilgi="kabul">' + M.cerezKabul + '</button>' +
+      '<button type="button" class="cerez__btn cerez__btn--ikincil" data-cerez-bilgi="red">' + M.cerezReddet + '</button>' +
     '</div>';
   govde.appendChild(cerezBar);
   function cerezGoster() {
@@ -713,18 +714,18 @@
     window.dispatchEvent(new CustomEvent('cw:cerez', { detail: { secim: secim } }));
   }
   cerezBar.addEventListener('click', function (e) {
-    if (e.target.closest('[data-cerez-bilgi]')) { bilgiKapat(); return; }
+    var bb = e.target.closest('[data-cerez-bilgi]'); if (bb) { bilgiKapat(bb.dataset.cerezBilgi); return; }
     var b = e.target.closest('[data-cerez]'); if (b) cerezKaydet(b.dataset.cerez);
   });
-  function bilgiKapat() {
-    try { localStorage.setItem(CEREZ_BILGI, new Date().toISOString()); } catch (x) {}
+  function bilgiKapat(secim) {
+    try { localStorage.setItem(CEREZ_BILGI, JSON.stringify({ secim: secim || 'red', tarih: new Date().toISOString() })); } catch (x) {}
     cerezBar.classList.remove('acik');
     govde.classList.remove('cerez-acik');
     setTimeout(function () { cerezBar.hidden = true; }, azHareket ? 0 : 400);
   }
   function bilgiGoruldu() { try { return !!localStorage.getItem(CEREZ_BILGI); } catch (x) { return false; } }
   // Esc: bar odaktayken "Reddet" sayılır (onay verilmemiş)
-  cerezBar.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); if (AYAR.ga4) cerezKaydet('zorunlu'); else bilgiKapat(); } });
+  cerezBar.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); if (AYAR.ga4) cerezKaydet('zorunlu'); else bilgiKapat('red'); } });
   document.addEventListener('click', function (e) { if (e.target.closest('[data-cerez-ac]')) { e.preventDefault(); cerezGoster(); cerezBar.querySelector('button').focus({ preventScroll: true }); } });
   // Analiz kimliği girilmemişse analiz çerezi yoktur: bilgi bandı bir kez gösterilir (alt bilgideki bağlantı yeniden açar)
   if (!AYAR.ga4) { if (!bilgiGoruldu()) setTimeout(cerezGoster, 900); }

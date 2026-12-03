@@ -1656,3 +1656,7 @@
   /* v11 (3 Aralık 2026): Mobil menü kaydırılmış sayfada açılmıyordu. .dolu barın backdrop-filter'ı
      sabit konumlu menü paneline kapsayıcı blok oluyor, panel bar yüksekliğine sıkışıyordu. Menü açıkken bulanıklık kapanır. */
   header.bar.menu-acik { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+  /* v11: çerez bandında ikincil (Reddet) düğme: çerçeveli, birincilden (Kabul) farklı kontrast */
+  .cerez__btn--ikincil { color: #fff; background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
+  .cerez__btn--ikincil:hover { background: rgba(255,255,255,.08); }
