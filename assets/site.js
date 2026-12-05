@@ -81,7 +81,11 @@
   //        Boşsa ya da sunucu yanıt vermezse form, talebi e-posta / WhatsApp mesajı olarak hazırlar.
   //   yzBeyan: true olursa her sayfanın alt bilgisine yapay zekâ görsel beyanı eklenir (metin: M.yzBeyan).
   //        K22 gereği kapalı; avukat Reklam Yönetmeliği m.18/8 için beyan gerekli derse true yapılır.
-  var AYAR = { ga4: '', formAdresi: '', yzBeyan: false };
+  //   cerezBilgiBandi: GA kimliği yokken "yalnız zorunlu depolama" bilgi bandı gösterilsin mi (4 Aralık: kapalı, Eren).
+  var AYAR = { ga4: '', formAdresi: '', yzBeyan: false, cerezBilgiBandi: false };
+  // GA'ya bağlı metinler (yasal metinlerdeki .ga-metin, alt bilgideki "Cookie Preferences") yalnız kimlik girilince görünür
+  if (AYAR.ga4) document.documentElement.classList.add('ga-acik');
+  else if (AYAR.cerezBilgiBandi) document.documentElement.classList.add('cerez-bilgi');
 
   // Sayfa geçişi: yeni açılan sayfa en üstten başlar (çapa ya da geri/ileri yoksa).
   // Bazı ortamlar (ör. önizleme çerçeveleri) önceki kaydırmayı geri yükleyebildiği için kısa süre korunur.
@@ -112,10 +116,15 @@
   // Mobil menü: tam ekran, masalara kısa yol
   var menuAc = document.querySelector('.menu-ac');
   var anaMenu = document.getElementById('ana-menu');
+  // v14: menü açıkken tarayıcının üst şeridi (iOS/Android) menü paneliyle aynı renkte; bar ile panel tek yüzey
+  var temaMeta = document.querySelector('meta[name="theme-color"]');
+  var temaIlk = temaMeta ? temaMeta.getAttribute('content') : null;
+  function temaRengi(acik) { if (temaMeta) temaMeta.setAttribute('content', acik ? '#0E1C31' : temaIlk); }
   function menuKapat(odakGeri) {
     if (!bar || !bar.classList.contains('menu-acik')) return;
     menuAc.setAttribute('aria-expanded', 'false');
     bar.classList.remove('menu-acik');
+    temaRengi(false);
     kaydirmaKilidi(false);
     document.querySelectorAll('body > main, body > footer').forEach(function (el) { el.removeAttribute('inert'); });
     if (odakGeri === true && anaMenu.contains(document.activeElement)) menuAc.focus({ preventScroll: true });
@@ -125,7 +134,7 @@
     ek.className = 'menu-ek';
     var dilSecici = document.querySelector('.bar-sag .dil');
     ek.innerHTML =
-      '<a class="menu-ek__teklif" href="#teklif" data-sheet="">' + M.teklif + '</a>' +
+      '<a class="menu-ek__teklif" href="#teklif" data-sheet="">' + M.teklif + '<svg class="ok" aria-hidden="true"><use href="#i-ok"/></svg></a>' +
       '<p>' + M.slogan + '</p>';
     // Dil seçici: iki eşit hücre (EN | TR); ara nokta yalnız üst barda kalır
     if (dilSecici) {
@@ -142,6 +151,7 @@
       if (!acik) { menuKapat(); return; }
       menuAc.setAttribute('aria-expanded', 'true');
       bar.classList.add('menu-acik');
+      temaRengi(true);
       kaydirmaKilidi(true);
       document.querySelectorAll('body > main, body > footer').forEach(function (el) { el.setAttribute('inert', ''); });
     });
@@ -728,7 +738,7 @@
   cerezBar.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); if (AYAR.ga4) cerezKaydet('zorunlu'); else bilgiKapat('red'); } });
   document.addEventListener('click', function (e) { if (e.target.closest('[data-cerez-ac]')) { e.preventDefault(); cerezGoster(); cerezBar.querySelector('button').focus({ preventScroll: true }); } });
   // Analiz kimliği girilmemişse analiz çerezi yoktur: bilgi bandı bir kez gösterilir (alt bilgideki bağlantı yeniden açar)
-  if (!AYAR.ga4) { if (!bilgiGoruldu()) setTimeout(cerezGoster, 900); }
+  if (!AYAR.ga4) { if (AYAR.cerezBilgiBandi && !bilgiGoruldu()) setTimeout(cerezGoster, 900); }
   else if (!cerezOku()) setTimeout(cerezGoster, 900);
   else analizYukle();
 
@@ -741,6 +751,17 @@
       yz.textContent = M.yzBeyan;
       altBilgi.insertBefore(yz, altBilgi.querySelector('nav.yasal'));
     }
+  }
+
+  // v14: mobilde sayfa sonundaki iletişim alanı kısa; sayfa içi iletişim bağlantıları (hero, teklif paneli)
+  // doğrudan Contact sayfasına gider. Contact sayfasının kendisinde ve masaüstünde değişiklik yok.
+  if (!document.querySelector('.iletisim-sayfa')) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href="#iletisim"]');
+      if (!a || !mobil()) return;
+      e.preventDefault();
+      location.href = 'contact.html';
+    }, true);
   }
 
   // Mobil alt bar: ilk ekran geçilince yukarı kayar

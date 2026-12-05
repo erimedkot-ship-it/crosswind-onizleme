@@ -947,7 +947,7 @@
     footer .ust > div:nth-child(2), footer .ust > div:nth-child(3) { display: none; }
     /* Hafif görseller */
     .sayfa-hero__bg[style*="kabin.jpg"] { background-image: url(kabin-sm.jpg) !important; background-image: image-set(url(kabin-sm.webp) type('image/webp'), url(kabin-sm.jpg) type('image/jpeg')) !important; }
-    .sayfa-hero__bg[style*="ucus.jpg"] { background-image: url(ucus-dikey.jpg) !important; background-position: 50% 40%; }
+    .sayfa-hero__bg[style*="ucus.jpg"] { background-image: url(ucus-dikey.jpg) !important; background-image: image-set(url(ucus-dikey.webp) type('image/webp'), url(ucus-dikey.jpg) type('image/jpeg')) !important; background-position: 50% 40%; }
     /* v11: Contact hero mobilde jete ortalanır (jet görselin sağ üçte birinde) */
     .sayfa-hero__bg[style*="operasyon.jpg"] { background-position: 75% 50%; }
     .foto-bant__bg[style*="pist.jpg"] { background-image: url(pist-sm.jpg) !important; background-image: image-set(url(pist-sm.webp) type('image/webp'), url(pist-sm.jpg) type('image/jpeg')) !important; }
@@ -1683,7 +1683,8 @@
      ========================================================================= */
   .birlesik-zemin { position: relative; overflow: hidden; isolation: isolate; background: var(--deep); color: #fff; }
   .birlesik-zemin__bg { position: absolute; inset: -6% 0; z-index: 0; pointer-events: none; will-change: transform;
-    background: url(zemin-birlesik.jpg) 50% 58% / cover no-repeat; }
+    background: url(zemin-birlesik.jpg) 50% 58% / cover no-repeat;
+    background-image: image-set(url(zemin-birlesik.webp) type('image/webp'), url(zemin-birlesik.jpg) type('image/jpeg')); }
   /* Okunurluk: üst bölümde lacivert perde, ufukta açılır, altta pist koyulaşır; üst kenar önceki açık bölümden yumuşak gelir */
   .birlesik-zemin::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
     background:
@@ -1698,7 +1699,7 @@
   /* Süreç adımları cam kart hissi: zemin görünür, metin okunur */
   .birlesik-zemin .akis .adim { text-shadow: 0 1px 12px rgba(8, 18, 34, .35); }
   @media (max-width: 760px) {
-    .birlesik-zemin__bg { inset: 0; background-image: url(zemin-birlesik-sm.jpg); background-position: 50% 30%; }
+    .birlesik-zemin__bg { inset: 0; background-image: url(zemin-birlesik-sm.jpg); background-image: image-set(url(zemin-birlesik-sm.webp) type('image/webp'), url(zemin-birlesik-sm.jpg) type('image/jpeg')); background-position: 50% 30%; }
     .birlesik-zemin::after { background: linear-gradient(180deg, rgba(20,38,64,.66) 0%, rgba(20,38,64,.5) 60%, rgba(14,28,49,.8) 100%); }
     .birlesik-zemin .akis > .adim { background: rgba(14, 28, 49, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   }
@@ -1715,3 +1716,134 @@
     min-height: 0; padding-top: 64px; will-change: opacity, transform; }
   .birlesik--sahne > .birlesik-sahne > .foto-bant.birlesik { align-items: flex-end; }
   .birlesik--sahne > .birlesik-sahne > section.birlesik > .wrap { width: 100%; }
+
+  /* v12 son kontrol (4 Aralık 2026): kaydırılmış sayfada mobil menü açılınca üst bar yarı saydam (.86) kalıyor,
+     bulanıklık da kapalı olduğu için arkadaki içerik görünüyordu. Menü açıkken bar tam opak. */
+  header.bar.dolu.menu-acik, header.bar.menu-acik { background: var(--deep-3); }
+
+  /* 4 Aralık 2026 (Eren): GA kimliği yokken çerez bandı ve GA'ya bağlı metinler pasif; silinmedi.
+     site.js, AYAR.ga4 doluysa <html>'e .ga-acik ekler; legal.html'de bu sınıfı ../araclar/yasal-sayfa.js yazar. */
+  html:not(.ga-acik) .ga-metin, html.ga-acik .ga-yok { display: none; }
+  html:not(.ga-acik):not(.cerez-bilgi) [data-cerez-ac] { display: none; }
+
+  /* =========================================================================
+     v14 (5 Aralık 2026): Mobil deneyim ve erişilebilirlik
+     Eren: menü daha rafine ve kullanışlı, menüde ana sayfa; hero altındaki teklif kutusu kalkar,
+     hero butonu aşağı iner; sayfa sonundaki iletişim alanı Contact sayfasına yönlendiren kısa alana döner,
+     adres alt bilgiye iner; menü açıkken logo satırı ile panel tek yüzey.
+     ========================================================================= */
+  /* Ana sayfa bağlantısı yalnız açılır menüde (yatay menüde logo zaten ana sayfaya gider) */
+  .ana__ev { display: none; }
+  header.bar.menu-acik nav.ana > a.ana__ev { display: block; }
+  /* Künye: adres her ekranda alt bilgide (marka denetimi önerisi, hukuk ön araştırması m.7) */
+  .iletisim-kisa { display: none; }
+
+  @media (max-width: 760px) {
+    /* ---- Menü: bar ve panel tek yüzey. Panel ekranın tepesinden başlar, bar saydam kalır, logo ve kapat düğmesi panelin üstünde ---- */
+    header.bar.menu-acik, header.bar.dolu.menu-acik { background: transparent; box-shadow: none; }
+    header.bar.menu-acik .wrap > a, header.bar.menu-acik .bar-sag { position: relative; z-index: 2; }
+    header.bar.menu-acik nav.ana { inset: 0; z-index: 1; isolation: isolate;
+      padding: calc(64px + 12px) var(--gutter) calc(20px + env(safe-area-inset-bottom));
+      background:
+        radial-gradient(110% 55% at 100% 0%, rgba(0, 62, 127, .38) 0%, rgba(0, 62, 127, 0) 62%),
+        linear-gradient(180deg, #0E1C31 0%, #11223D 100%);
+      font-size: 21px; font-weight: 400; letter-spacing: -.01em;
+      animation: menuPerde .32s var(--ease) both; }
+    /* Kanat filigranı: logodaki kanat, beyaz, çok silik (alt bilgideki kullanımın aynısı) */
+    header.bar.menu-acik nav.ana::before { content: ""; position: absolute; z-index: -1; right: -56px; bottom: 26%; width: 300px; aspect-ratio: 40 / 27;
+      background: #fff; -webkit-mask: url(kanat-motif.svg) center / contain no-repeat; mask: url(kanat-motif.svg) center / contain no-repeat; opacity: .03; pointer-events: none; }
+    /* Satırlar: 56 px dokunma yüksekliği, ince ayraç, sağda ok; geçerli sayfa noktalı ve tam beyaz */
+    header.bar.menu-acik nav.ana > a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 2px;
+      color: rgba(255, 255, 255, .84); border-bottom: 1px solid rgba(255, 255, 255, .08); transition: color .2s, background .2s; }
+    header.bar.menu-acik nav.ana > a.ana__ev { display: flex; }
+    header.bar.menu-acik nav.ana > a::after { display: block; content: ""; position: static; inset: auto; width: 8px; height: 8px; margin-left: auto; margin-right: 6px;
+      background: none; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); transform-origin: center; opacity: .4; transition: transform .25s var(--ease), opacity .25s; }
+    header.bar.menu-acik nav.ana > a:active { background: rgba(255, 255, 255, .04); }
+    header.bar.menu-acik nav.ana > a:active::after { transform: translateX(3px) rotate(45deg); opacity: .8; }
+    header.bar.menu-acik nav.ana > a[aria-current="page"] { color: #fff; font-weight: 500; }
+    header.bar.menu-acik nav.ana > a[aria-current="page"]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--grey-blue); flex: none; }
+    header.bar.menu-acik nav.ana > a:nth-child(5) { animation-delay: .2s; }
+    header.bar.menu-acik nav.ana > a:nth-child(6) { animation-delay: .25s; }
+    /* Alt kısım: teklif düğmesi, dil, slogan */
+    header.bar.menu-acik .menu-ek { gap: 12px; padding-top: 28px; animation-delay: .28s; }
+    header.bar.menu-acik nav.ana .menu-ek a.menu-ek__teklif { display: flex; flex-direction: row; align-items: center; justify-content: space-between; min-height: 54px; padding: 0 20px;
+      border-radius: 4px; font-size: 16px; font-weight: 600; letter-spacing: 0; box-shadow: 0 10px 28px -12px rgba(0, 62, 127, .9); }
+    .menu-ek__teklif .ok { width: 20px; height: 20px; flex: none; }
+    header.bar.menu-acik nav.ana .menu-ek .menu-dil { margin-top: 0; border-radius: 4px; overflow: hidden; border-color: rgba(255, 255, 255, .12); }
+    header.bar.menu-acik nav.ana .menu-ek .menu-dil > * { min-height: 44px; font-size: 14px; }
+    header.bar.menu-acik .menu-ek p { margin-top: 6px; font-size: 13px; letter-spacing: .02em; text-align: center; color: rgba(255, 255, 255, .55); }
+    @keyframes menuPerde { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ---- Ana sayfa hero: başlık üstte, teklif düğmesi ekranın altında; aradaki uçak ön planda ---- */
+    .hero { height: 100svh; min-height: 540px; }
+    .hero__icerik { padding-bottom: calc(26px + env(safe-area-inset-bottom)); }
+    .hero .giris-anim { display: flex; flex-direction: column; flex: 1 1 auto; }
+    .hero .kapilar { margin-top: auto; padding-top: 24px; }
+    /* Cam düğme: görüntüyü örtmez, alt perde üstünde okunur */
+    .hero .kapilar .btn--beyaz { background: rgba(255, 255, 255, .14); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45), 0 12px 32px -14px rgba(5, 12, 24, .6);
+      -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); }
+    .hero .kapilar .btn--beyaz:active { background: rgba(255, 255, 255, .24); }
+    .hero__scrim { background: linear-gradient(180deg, rgba(14,28,49,.8) 0%, rgba(14,28,49,.45) 42%, rgba(14,28,49,0) 62%), linear-gradient(0deg, rgba(14,28,49,.72) 0%, rgba(14,28,49,0) 26%); }
+    /* Hero altındaki teklif kutusu mobilde yok: teklif düğmeleri hero'da, menüde ve alt çubukta (JS kapalıysa form görünür kalır) */
+    html:not(.js-yok) .teklif--ozet { display: none; }
+
+    /* ---- Sayfa sonu iletişim: kısa alan, ayrıntılar Contact sayfasında; adres alt bilgide, KVKK bağlantısı alt bilgide zaten var ---- */
+    .iletisim-bolum .wrap { padding-top: 56px; padding-bottom: 60px; }
+    .iletisim-bolum p.metin, .iletisim-bolum .kanallar, .iletisim-bolum .adres, .iletisim-bolum .kanal-not { display: none; }
+    .iletisim-kisa { display: flex; align-items: center; gap: 14px; margin-top: 22px; min-height: 72px; padding: 14px 16px 14px 18px; border-radius: 6px; color: #fff;
+      background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .2s; }
+    .iletisim-kisa:active { background: rgba(255, 255, 255, .16); }
+    .iletisim-kisa > svg:first-child { width: 22px; height: 22px; flex: none; opacity: .85; }
+    .iletisim-kisa b { display: block; font-size: 16px; font-weight: 600; }
+    .iletisim-kisa span span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; color: var(--on-dark); }
+    .iletisim-kisa .ok { width: 20px; height: 20px; flex: none; margin-left: auto; }
+    footer .alt__adres { display: block; }
+  }
+  @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+    header.bar.menu-acik nav.ana { animation: none; }
+  }
+
+  /* v14 (5 Aralık 2026): Fuel ve Charter süreç bölümlerine iki ayrı gökyüzü (Gemini).
+     Yakıt: yüksek irtifa, ince sirrus, çelik mavisi. Charter: bulut denizi üstü, açık ve ferah.
+     Görsel çok yavaş kayar (hareket azaltma açıksa durur); alt kenar sonraki açık bölüme erir. */
+  .zemin--gok picture { animation: gokKay 48s ease-in-out infinite alternate; transform-origin: 50% 60%; will-change: transform; }
+  .zemin--gok img { opacity: 1; }
+  .zemin--gok::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  .zemin--gok-yakit img { object-position: 50% 72%;
+    -webkit-mask: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%); mask: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%); }
+  /* Üst kısım koyu çelik mavisi: lacivert başlık okunsun diye açık perde (sis tonu) */
+  .zemin--gok-yakit::after { background: linear-gradient(180deg, rgba(230, 235, 241, .72) 0%, rgba(230, 235, 241, .58) 40%, rgba(230, 235, 241, .28) 70%, rgba(230, 235, 241, 0) 100%); }
+  .zemin--gok-charter img { object-position: 50% 100%;
+    -webkit-mask: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%); mask: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%); }
+  .zemin--gok-charter::after { background: linear-gradient(180deg, rgba(230, 235, 241, .28) 0%, rgba(230, 235, 241, 0) 45%); }
+  @keyframes gokKay { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.1) translate3d(-2.5%, -1%, 0); } }
+  @media (max-width: 760px) {
+    .zemin--gok-yakit img { object-position: 62% 70%; }
+    .zemin--gok-charter img { object-position: 50% 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .zemin--gok picture { animation: none; transform: none; } }
+
+  /* v14: Fuel mobil hero: küredeki güney etiketleri (Africa, Middle East) üst etiketin altına biniyordu.
+     Küre biraz yukarı, metin arkasındaki perde daha erken koyulaşır; etiketler metnin üstünde kalır. */
+  @media (max-width: 760px) {
+    .sayfa-hero--kure .kure { top: 12px; width: 120%; }
+    .sayfa-hero--kure .wrap::after { height: 64%; background: linear-gradient(0deg, var(--deep) 48%, rgba(20,38,64,.9) 62%, rgba(20,38,64,0) 100%); }
+  }
+
+  /* v14 erişilebilirlik: mobilde meydan kutucukları 27 px'ten 36 px dokunma yüksekliğine, yazı 10,5–11 px'ten 12 px'e */
+  @media (max-width: 760px) {
+    .bolge-kartlar .icao-cipler { gap: 6px; }
+    .bolge-kartlar .icao-cipler button { min-height: 36px; align-items: center; padding: 0 10px; font-size: 12px; }
+    .bolgeler-izgara .icao-cipler { gap: 5px; }
+    .bolgeler-izgara .icao-cipler button { min-height: 36px; align-items: center; padding: 0 0; font-size: 11px; letter-spacing: 0; gap: .12em; }
+    .bolgeler-izgara .icao-cipler button span::before { margin-right: .14em; }
+  }
+
+  /* v14: masaüstünde charter bulut denizi adım metinlerinin altında kalsın (ufuk bölümün alt beşte birinde), alt kenar sis tonuna erir */
+  @media (min-width: 761px) {
+    .zemin--gok-charter img { top: 0; bottom: auto; height: 130%; object-position: 50% 0; -webkit-mask: none; mask: none; }
+    .zemin--gok-charter::after { background: linear-gradient(180deg, rgba(230, 235, 241, .28) 0%, rgba(230, 235, 241, 0) 40%, rgba(230, 235, 241, 0) 86%, var(--sis-2) 100%); }
+  }
+  /* v14 erişilebilirlik (kalite denetimi): gökyüzü zeminli süreç bölümlerinde gövde metni bir ton koyu; ölçülen en düşük kontrast ≥ 4,5:1 */
+  .bolum:has(> .zemin--gok) p { color: #364660; }
