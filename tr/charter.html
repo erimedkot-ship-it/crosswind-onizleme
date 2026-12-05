@@ -49,6 +49,7 @@
   <div class="wrap">
     <a href="index.html" aria-label="Crosswind Aviation, ana sayfa"><img decoding="async" class="logo" src="../assets/crosswind-logo-beyaz.svg" alt="Crosswind Aviation"></a>
     <nav class="ana" id="ana-menu" aria-label="Ana menü">
+      <a class="ana__ev" href="index.html">Ana Sayfa</a>
       <a href="fuel.html">Uçak Yakıtı</a>
       <a href="charter.html" aria-current="page">Charter</a>
       <a href="about.html">Hakkımızda</a>
@@ -113,7 +114,7 @@
           </div>
         </a>
         <a class="panel" href="#teklif">
-          <picture><source media="(max-width: 760px)" srcset="../assets/charter-grup-dikey.jpg"><source type="image/webp" srcset="../assets/charter-grup-sm.webp 1100w, ../assets/charter-grup.webp 2200w" sizes="(max-width: 760px) 86vw, 50vw"><img decoding="async" src="../assets/charter-grup.jpg" srcset="../assets/charter-grup-sm.jpg 1100w, ../assets/charter-grup.jpg 2200w" sizes="(max-width: 760px) 86vw, 50vw" alt="Yumuşak mavi kabin ışığı altında sıra sıra deri koltuklu geniş kabin" loading="lazy" style="object-position:60% 50%"></picture>
+          <picture><source media="(max-width: 760px)" type="image/webp" srcset="../assets/charter-grup-dikey.webp"><source media="(max-width: 760px)" srcset="../assets/charter-grup-dikey.jpg"><source type="image/webp" srcset="../assets/charter-grup-sm.webp 1100w, ../assets/charter-grup.webp 2200w" sizes="(max-width: 760px) 86vw, 50vw"><img decoding="async" src="../assets/charter-grup.jpg" srcset="../assets/charter-grup-sm.jpg 1100w, ../assets/charter-grup.jpg 2200w" sizes="(max-width: 760px) 86vw, 50vw" alt="Yumuşak mavi kabin ışığı altında sıra sıra deri koltuklu geniş kabin" loading="lazy" style="object-position:60% 50%"></picture>
           <div class="panel__ic">
             <h3>Grup Uçuşları</h3>
             <p>Ekipler, şirketler ve etkinlik organizatörleri için; gruba uygun büyüklükte uçakla.</p>
@@ -133,7 +134,7 @@
   </section>
 
   <section class="bolum z-acik" id="isleyis" aria-labelledby="akis-baslik">
-    <div class="zemin zemin--acik" aria-hidden="true"><img src="../assets/zemin-acik.jpg" srcset="../assets/zemin-acik-sm.jpg 960w, ../assets/zemin-acik.jpg 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+    <div class="zemin zemin--gok zemin--gok-charter" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/zemin-gok-charter-sm.webp 960w, ../assets/zemin-gok-charter.webp 1920w, ../assets/zemin-gok-charter-xl.webp 2752w" sizes="(max-width: 760px) 300vw, 100vw"><img src="../assets/zemin-gok-charter.jpg" srcset="../assets/zemin-gok-charter-sm.jpg 960w, ../assets/zemin-gok-charter.jpg 1920w, ../assets/zemin-gok-charter-xl.jpg 2752w" sizes="(max-width: 760px) 300vw, 100vw" alt="" loading="lazy" decoding="async"></picture></div>
     <div class="wrap">
       <div class="bas">
         <h2 id="akis-baslik" class="yukari logo-baslik">Charter Talebi Nasıl İşler</h2>
@@ -200,6 +201,7 @@
     <div class="wrap">
       <h2 id="iletisim-baslik" class="yukari">Operasyon Ekibimize Ulaşın</h2>
       <p class="metin yukari">Zamanı kritik bir ikmal, bir program değişikliği ya da yeni bir seyahat: talebinizi planlayan yakıt ya da charter ekibine telefon, mesaj ya da e-postayla ulaşın.</p>
+      <a class="iletisim-kisa yukari" href="contact.html"><svg aria-hidden="true"><use href="#i-mesaj"/></svg><span><b>İletişim bilgileri</b><span>Her ekip için telefon, WhatsApp ve e-posta</span></span><svg class="ok" aria-hidden="true"><use href="#i-ok"/></svg></a>
       <div class="kanallar">
         <div class="kanal kanal--ekip yukari">
           <b>Uçak Yakıtı</b>
@@ -243,6 +245,7 @@
     </div>
     <div class="alt">
       <span>© 2019–2026 Crosswind Aviation LTD</span>
+      <span class="alt__adres">Gazimagusa Freezone Area, PO Box 909, Cyprus</span>
       <span>Crosswind Aviation LTD, charter hizmetinde broker olarak çalışır ve uçak işletmez.</span>
       <nav class="yasal" aria-label="Yasal"><a href="legal.html#gizlilik" data-yasal="gizlilik">Gizlilik Politikası</a><a href="legal.html#kvkk" data-yasal="kvkk">KVKK Aydınlatma Metni</a><a href="legal.html#kosullar" data-yasal="kosullar">Kullanım Koşulları</a><button type="button" data-cerez-ac>Çerez Tercihleri</button></nav>
     </div>
@@ -250,7 +253,7 @@
 </footer>
 
 <nav class="mobil-bar" aria-label="Hızlı iletişim">
-  <a href="#iletisim"><svg aria-hidden="true"><use href="#i-mesaj"/></svg>İletişim</a>
+  <a href="contact.html"><svg aria-hidden="true"><use href="#i-mesaj"/></svg>İletişim</a>
   <a class="ana" href="#teklif" data-sheet="charter">Teklif Talep Et</a>
 </nav>
 
