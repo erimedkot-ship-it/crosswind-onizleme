@@ -30,9 +30,9 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20">
+<link rel="stylesheet" href="assets/site.css?v=24">
 <link rel="preload" as="image" href="assets/operasyon.webp" type="image/webp" fetchpriority="high">
-<script type="application/ld+json" data-uretim>{"@context":"https://schema.org","@type":"Organization","@id":"https://cwavia.com/#organization","name":"Crosswind Aviation","legalName":"Crosswind Aviation LTD","url":"https://cwavia.com/","logo":"https://cwavia.com/assets/crosswind-logo.png","address":{"@type":"PostalAddress","streetAddress":"Gazimagusa Freezone Area","postOfficeBoxNumber":"PO Box 909","addressCountry":"Cyprus"},"contactPoint":[{"@type":"ContactPoint","contactType":"Aviation fuel","telephone":"+905537311434","email":"sales@cwavia.com","availableLanguage":["en","tr"]},{"@type":"ContactPoint","contactType":"Charter","telephone":"+905302360904","email":"charter@cwavia.com","availableLanguage":["en","tr"]}]}</script>
+<script type="application/ld+json" data-uretim>{"@context":"https://schema.org","@type":"Organization","@id":"https://cwavia.com/#organization","name":"Crosswind Aviation","legalName":"Crosswind Aviation LTD","foundingDate":"2019","url":"https://cwavia.com/","logo":"https://cwavia.com/assets/crosswind-logo.png","address":{"@type":"PostalAddress","streetAddress":"Gazimagusa Freezone Area","postOfficeBoxNumber":"PO Box 909","addressCountry":"Cyprus"},"contactPoint":[{"@type":"ContactPoint","contactType":"Aviation fuel","telephone":"+905537311434","email":"sales@cwavia.com","availableLanguage":["en","tr"]},{"@type":"ContactPoint","contactType":"Charter","telephone":"+905302360904","email":"charter@cwavia.com","availableLanguage":["en","tr"]}]}</script>
 <script type="application/ld+json" data-uretim>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cwavia.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://cwavia.com/contact.html"}]}</script>
 </head>
 <body>
@@ -103,20 +103,20 @@
         <div class="iletisim-sayfa__form yukari" id="mesaj">
           <h2 id="mesaj-baslik">Send Us a Message</h2>
           <p class="alt">For general questions. For a price, the quickest route is <a href="./#teklif">Request a Quote</a></p>
-          <form class="mesaj-form" data-form="mesaj" aria-labelledby="mesaj-baslik">
+          <form class="mesaj-form" data-form="mesaj" method="post" aria-labelledby="mesaj-baslik">
             <fieldset class="ekip-sec">
               <legend>Team</legend>
               <label><input type="radio" name="ekip" value="yakit" checked><span>Aviation Fuel</span></label>
               <label><input type="radio" name="ekip" value="charter"><span>Charter</span></label>
             </fieldset>
             <div class="alan"><label for="m-ad">Name</label><input id="m-ad" name="name" autocomplete="name" required></div>
-            <div class="alan"><label for="m-iletisim">Email or WhatsApp</label><input id="m-iletisim" name="contact" placeholder="Where we reply" autocomplete="email" required></div>
+            <div class="alan"><label for="m-iletisim">Email or WhatsApp</label><input id="m-iletisim" name="contact" placeholder="Where we reply" autocomplete="off" required></div>
             <div class="alan alan--genis"><label for="m-mesaj">Message</label><textarea id="m-mesaj" name="message" rows="5" maxlength="1500" required></textarea></div>
             <div class="mesaj-form__alt">
               <span class="kvkk-not">We use your details to respond to your message. <a href="legal.html#kvkk" data-yasal="kvkk">KVKK Notice</a></span>
               <button class="btn btn--mavi" type="submit">Send Message <svg class="ok" aria-hidden="true"><use href="#i-ok"/></svg></button>
             </div>
-          </form>
+          </form><noscript><p class="js-not">JavaScript is off: write to us by email or WhatsApp.</p></noscript>
         </div>
       </div>
     </div>
@@ -158,8 +158,8 @@
   <a class="ana" href="./#teklif" data-sheet="">Request a Quote</a>
 </nav>
 
-<script src="assets/yasal.js?v=20" defer></script>
-<script src="assets/site.js?v=20"></script>
-<script src="assets/meydan-ara.js?v=20" defer></script>
+<script src="assets/yasal.js?v=23" defer></script>
+<script src="assets/site.js?v=23"></script>
+<script src="assets/meydan-ara.js?v=22" defer></script>
 </body>
 </html>
